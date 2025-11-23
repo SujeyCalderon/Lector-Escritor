@@ -5,7 +5,7 @@ public class Main {
 
         int numLectores = 3;
         int numEscritores = 2;
-        int iteraciones = 5; // cuántas veces cada hilo lee/escribe
+        int iteraciones = 5;
 
         // Crear y arrancar lectores
         for (int i = 1; i <= numLectores; i++) {

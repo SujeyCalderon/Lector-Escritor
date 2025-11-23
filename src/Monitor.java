@@ -1,7 +1,7 @@
 public class Monitor {
-    private int readers = 0;        // lectores activos
-    private int writers = 0;        // escritores activos (0 o 1)
-    private int waitingWriters = 0; // escritores esperando
+    private int readers = 0;
+    private int writers = 0;
+    private int waitingWriters = 0;
 
     // Lector solicita entrar a leer
     public synchronized void startRead() throws InterruptedException {
@@ -14,7 +14,6 @@ public class Monitor {
     // Lector termina de leer
     public synchronized void endRead() {
         readers--;
-        // notificar a todos: escritores pueden entrar si no quedan lectores
         notifyAll();
     }
 
@@ -35,7 +34,6 @@ public class Monitor {
     // Escritor termina de escribir
     public synchronized void endWrite() {
         writers--;
-        // notificar a todos (lectores y escritores)
         notifyAll();
     }
 }
